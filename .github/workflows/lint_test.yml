@@ -58,7 +58,9 @@ jobs:
         uses: './.github/actions/setup-test'
 
       - name: Run chart-testing (lint)
-        run: ct lint --config ct.yaml
+        env:
+          CHART_NAME: ${{ matrix.chart }}
+        run: ct lint --config ct.yaml --charts "$CHART_NAME"
 
   test:
     name: "Test"
@@ -108,4 +110,6 @@ jobs:
           fi
 
       - name: Run chart-testing (install)
-        run: ct install --config ct.yaml --helm-extra-args "--timeout 300s"
+        env:
+          CHART_NAME: ${{ matrix.chart }}
+        run: ct install --config ct.yaml --charts "$CHART_NAME" --helm-extra-args "--timeout 300s"
