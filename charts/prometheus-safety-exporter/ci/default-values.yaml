@@ -1,7 +1,7 @@
 image:
   # Used as example only
-  repository: wiremind/demo-paris.py-docker
-  tag: python3.10
+  repository: python
+  tag: 3.13-slim
   pullPolicy: IfNotPresent
 
 safety:
