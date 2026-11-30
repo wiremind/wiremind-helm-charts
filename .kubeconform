@@ -2,5 +2,6 @@ schema-location:
   - default
   # For "CustomResourceDefinition" support (https://github.com/yannh/kubeconform/issues/100#issuecomment-1096832969)
   - https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/{{ .NormalizedKubernetesVersion }}/{{ .ResourceKind }}{{ .KindSuffix }}.json
-  - https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json
+  # acid.zalan.do is pinned to the postgres-operator 1.14 schemas: catalog main ships 2.x, which our chart does not use yet
+  - https://raw.githubusercontent.com/datreeio/CRDs-catalog/{{ if eq .Group "acid.zalan.do" }}932e19aa3299818b4585aa03dafd686d67e9a91c{{ else }}main{{ end }}/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json
   - https://raw.githubusercontent.com/wiremind/wiremind-kube-schemas/master/schemas/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json
