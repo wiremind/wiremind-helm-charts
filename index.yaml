@@ -16792,6 +16792,23 @@ entries:
   kibana:
   - apiVersion: v1
     appVersion: 8.19.22
+    created: "2026-11-30T13:19:36.851807019Z"
+    description: A Helm chart for Kibana
+    digest: 6640ad9afd8ba9a5933472dd4f67bb37b9fc2313bf4859121a0a110fa6f84f4f
+    home: https://github.com/wiremind/wiremind-helm-charts/tree/main/charts/kibana
+    icon: https://helm.elastic.co/icons/kibana.png
+    maintainers:
+    - name: Wiremind
+      url: https://github.com/wiremind/wiremind-helm-charts
+    name: kibana
+    sources:
+    - https://github.com/wiremind/wiremind-helm-charts/tree/main/charts/kibana
+    - https://github.com/elastic/kibana
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/kibana-8.6.0/kibana-8.6.0.tgz
+    version: 8.6.0
+  - apiVersion: v1
+    appVersion: 8.19.22
     created: "2026-09-29T07:00:54.081044872Z"
     description: A Helm chart for Kibana
     digest: 4ef71bd6705be50adaf2f7d84582099c3bebbcdc9060ce02fd0c9ebb77c89327
@@ -18014,6 +18031,27 @@ entries:
   metabase:
   - apiVersion: v1
     appVersion: v0.61.1.x
+    created: "2026-11-30T13:19:37.122089319Z"
+    description: The easy, open source way for everyone in your company to ask questions
+      and learn from data. Wiremind fork, adds commonLabels and standard app.kubernetes.io
+      labels.
+    digest: f3c9d6611e88cf5c23f99905985d5c1e3010572c977ea72a4020cc90a9a2d004
+    home: http://www.metabase.com/
+    icon: https://www.wiremind.io/assets/logo.png
+    maintainers:
+    - email: phamminhthanh69@gmail.com
+      name: pmint93
+    - email: platform@wiremind.io
+      name: platform
+    name: metabase
+    sources:
+    - https://github.com/metabase/metabase
+    - https://github.com/pmint93/helm-charts/tree/metabase-2.27.5/charts/metabase
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/metabase-2.27.5-wiremind1/metabase-2.27.5-wiremind1.tgz
+    version: 2.27.5-wiremind1
+  - apiVersion: v1
+    appVersion: v0.61.1.x
     created: "2026-08-14T08:12:01.953822474Z"
     description: The easy, open source way for everyone in your company to ask questions
       and learn from data. Wiremind fork, adds commonLabels and standard app.kubernetes.io
@@ -19035,6 +19073,31 @@ entries:
   postgres-operator:
   - apiVersion: v2
     appVersion: 1.14.0
+    created: "2026-11-30T13:19:37.38225051Z"
+    description: Zalando PostgreSQL operator (wiremind fork, adds deploymentAnnotations
+      and operatorConfigurationAnnotations)
+    digest: ef831eb248b6bc6327a52233c37c160aac3e52256df8b893f433f8a19d70592f
+    home: https://github.com/zalando/postgres-operator
+    icon: https://www.wiremind.io/assets/logo.png
+    keywords:
+    - postgres
+    - operator
+    - cloud-native
+    - patroni
+    - spilo
+    maintainers:
+    - email: opensource@zalando.de
+      name: Zalando
+    - email: platform@wiremind.io
+      name: platform
+    name: postgres-operator
+    sources:
+    - https://github.com/zalando/postgres-operator
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/postgres-operator-1.14.0-wiremind3/postgres-operator-1.14.0-wiremind3.tgz
+    version: 1.14.0-wiremind3
+  - apiVersion: v2
+    appVersion: 1.14.0
     created: "2026-08-10T13:56:57.903259376Z"
     description: Zalando PostgreSQL operator (wiremind fork, adds deploymentAnnotations
       and operatorConfigurationAnnotations)
@@ -19354,6 +19417,28 @@ entries:
     - https://github.com/wiremind/wiremind-helm-charts/releases/download/prometheus-openstack-exporter-0.5.0/prometheus-openstack-exporter-0.5.0.tgz
     version: 0.5.0
   prometheus-safety-exporter:
+  - apiVersion: v2
+    appVersion: 0.7.0
+    created: "2026-11-30T13:19:37.612200417Z"
+    description: A Helm chart for Kubernetes
+    digest: 00620401b0bd9ac8b101374a37779173da155f1940eb4f457cb0ce38cc0b9aac
+    keywords:
+    - safety
+    - python
+    - security
+    maintainers:
+    - name: Wiremind
+      url: https://github.com/wiremind/wiremind-helm-charts
+    name: prometheus-safety-exporter
+    sources:
+    - https://github.com/wiremind/wiremind-helm-charts/tree/main/charts/prometheus-safety-exporter
+    - https://github.com/pyupio/safety
+    - https://safetycli.com/product/safety-cli
+    - https://github.com/prometheus-community/json_exporter
+    type: application
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/prometheus-safety-exporter-0.7.0/prometheus-safety-exporter-0.7.0.tgz
+    version: 0.7.0
   - apiVersion: v2
     appVersion: 0.7.0
     created: "2026-08-10T13:56:58.019956668Z"
@@ -22318,4 +22403,4 @@ entries:
     urls:
     - https://github.com/wiremind/wiremind-helm-charts/releases/download/wiremind-kubies-0.7.0/wiremind-kubies-0.7.0.tgz
     version: 0.7.0
-generated: "2026-11-17T14:11:44.089726128Z"
+generated: "2026-11-30T13:19:37.613201022Z"
