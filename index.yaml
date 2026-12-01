@@ -22101,6 +22101,19 @@ entries:
   wiremind-baremetal:
   - apiVersion: v2
     appVersion: 3.18.0
+    created: "2026-12-01T12:06:46.935159Z"
+    description: Helm chart to use BareMetal Encrypted at Rest disks
+    digest: 3254aad021e379883f5f54dccd6a60ea165c4662a736790a1584d402e80a4026
+    icon: https://www.wiremind.io/assets/logo.png
+    maintainers:
+    - email: platform@wiremind.io
+      name: platform
+    name: wiremind-baremetal
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/wiremind-baremetal-2.0.3/wiremind-baremetal-2.0.3.tgz
+    version: 2.0.3
+  - apiVersion: v2
+    appVersion: 3.18.0
     created: "2026-05-29T10:11:43.02291167Z"
     description: Helm chart to use BareMetal Encrypted at Rest disks
     digest: 8521a7d5119c5a5d557b37062f18e101911f720195630e33ef218b3c2c922972
@@ -22403,4 +22416,4 @@ entries:
     urls:
     - https://github.com/wiremind/wiremind-helm-charts/releases/download/wiremind-kubies-0.7.0/wiremind-kubies-0.7.0.tgz
     version: 0.7.0
-generated: "2026-11-30T13:19:37.613201022Z"
+generated: "2026-12-01T12:06:46.936137811Z"
