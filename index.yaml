@@ -205,6 +205,28 @@ entries:
   - annotations:
       category: DeveloperTools
     apiVersion: v2
+    appVersion: v1.8.0
+    created: "2026-12-01T13:11:53.335671706Z"
+    description: Manage agentgateway CRDs
+    digest: d8e83feba7f5ae4029a25ef588fd05d623e35e76c0900b65065648a03d6817a7
+    icon: https://raw.githubusercontent.com/agentgateway/website/refs/heads/main/static/favicon.svg
+    keywords:
+    - agentgateway
+    - gateway-api
+    - crds
+    maintainers:
+    - name: Wiremind
+      url: https://github.com/wiremind/wiremind-helm-charts
+    name: agentgateway-crds
+    sources:
+    - https://github.com/wiremind/wiremind-helm-charts/tree/main/charts/agentgateway-crds
+    - https://github.com/agentgateway/agentgateway/tree/v1.8.0/controller/install/helm/agentgateway-crds
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/agentgateway-crds-1.8.0/agentgateway-crds-1.8.0.tgz
+    version: 1.8.0
+  - annotations:
+      category: DeveloperTools
+    apiVersion: v2
     appVersion: v1.7.0
     created: "2026-11-10T12:27:18.265959372Z"
     description: Manage agentgateway CRDs
@@ -22416,4 +22438,4 @@ entries:
     urls:
     - https://github.com/wiremind/wiremind-helm-charts/releases/download/wiremind-kubies-0.7.0/wiremind-kubies-0.7.0.tgz
     version: 0.7.0
-generated: "2026-12-01T12:06:46.936137811Z"
+generated: "2026-12-01T13:11:53.33617698Z"
