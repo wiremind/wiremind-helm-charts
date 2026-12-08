@@ -8,7 +8,18 @@ runs:
     - name: Set up chart-testing
       uses: helm/chart-testing-action@720270857a28afd41e2426521a7801db09e9b510 # v2.9.0
 
+    # The plugin install hook asks api.github.com for the latest kubeconform release without a token.
+    # That request often fails on shared runners, so this step installs a fixed release and skips the hook download.
     - name: Install kubeconform
       shell: bash
+      env:
+        KUBECONFORM_VERSION: v0.8.0
       run: |
-        helm plugin install https://github.com/jtyr/kubeconform-helm --version v0.1.17
+        tmp=$(mktemp -d)
+        url="https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}"
+        curl -fsSL --retry 3 -o "$tmp/kubeconform-linux-amd64.tar.gz" "$url/kubeconform-linux-amd64.tar.gz"
+        curl -fsSL --retry 3 -o "$tmp/CHECKSUMS" "$url/CHECKSUMS"
+        (cd "$tmp" && grep ' kubeconform-linux-amd64.tar.gz$' CHECKSUMS | sha256sum --check --strict)
+        sudo tar -xzf "$tmp/kubeconform-linux-amd64.tar.gz" -C /usr/local/bin kubeconform
+        kubeconform -v
+        SKIP_BIN_INSTALL=1 helm plugin install https://github.com/jtyr/kubeconform-helm --version v0.1.17
