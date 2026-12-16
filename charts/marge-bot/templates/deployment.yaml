@@ -11,6 +11,10 @@ spec:
       {{- include "marge.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      {{- if .Values.config }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
+      {{- end }}
       labels:
         {{- include "marge.selectorLabels" . | nindent 8 }}
     spec:
@@ -26,6 +30,11 @@ spec:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.config }}
+          env:
+            - name: MARGE_CONFIG_FILE
+              value: /etc/marge-bot/config.yaml
+          {{- end }}
           envFrom:
           {{- if .Values.configmap.enable }}
           - configMapRef:
@@ -41,8 +50,16 @@ spec:
           {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-          {{- with .Values.volumeMounts }}
-          volumeMounts: {{- toYaml . | nindent 12 }}
+          {{- if or .Values.volumeMounts .Values.config }}
+          volumeMounts:
+            {{- with .Values.volumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- if .Values.config }}
+            - name: config
+              mountPath: /etc/marge-bot
+              readOnly: true
+            {{- end }}
           {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
@@ -59,6 +76,14 @@ spec:
       {{- with .Values.priorityClassName }}
       priorityClassName: {{ . | quote }}
       {{- end }}
-      {{- with .Values.volumes }}
-      volumes: {{- toYaml . | nindent 8 }}
+      {{- if or .Values.volumes .Values.config }}
+      volumes:
+        {{- with .Values.volumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if .Values.config }}
+        - name: config
+          configMap:
+            name: {{ include "marge.fullname" . }}-config
+        {{- end }}
       {{- end }}

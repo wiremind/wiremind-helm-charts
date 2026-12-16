@@ -12,6 +12,17 @@ See [hiboxsystems/marge-bot](https://github.com/hiboxsystems/marge-bot) for more
 
 This chart uses env vars from [values.yaml](values.yaml) of helm chart.
 
+`config` holds the content of marge-bot's `--config-file`: the chart renders it
+to a ConfigMap, mounts it at `/etc/marge-bot/config.yaml` and sets
+`MARGE_CONFIG_FILE`. Its keys are marge-bot's options without the leading `--`.
+
+```yaml
+config:
+  add-reviewers: true
+  branch-regexp: ^(main|master)$
+  embargo: Friday 1pm - Monday 7am
+```
+
 Marge-bot version listed in the [Chart.yaml](Chart.yaml)
 
 ## Installing the Marge-bot Helm Chart

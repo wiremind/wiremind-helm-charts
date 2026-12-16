@@ -53,6 +53,8 @@ tolerations: []
 
 affinity: {}
 
+config: {}
+
 configmap:
   enable: false
   name: marge-bot-env
