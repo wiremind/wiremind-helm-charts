@@ -17872,6 +17872,26 @@ entries:
   marge-bot:
   - apiVersion: v2
     appVersion: 0.14.0
+    created: "2026-12-16T14:40:33.493573286Z"
+    description: Marge-bot is a merge-bot for GitLab
+    digest: 5e49015a9051744dcbc4877497f2e8976736e4167bd7a5c0b4fc4f74ccb12d9e
+    home: https://github.com/smarkets/marge-bot
+    icon: https://upload.wikimedia.org/wikipedia/en/0/0b/Marge_Simpson.png
+    keywords:
+    - merge
+    - marge
+    - bot
+    - gitlab
+    maintainers:
+    - name: Wiremind
+      url: https://github.com/wiremind/wiremind-helm-charts
+    name: marge-bot
+    type: application
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/marge-bot-1.5.0/marge-bot-1.5.0.tgz
+    version: 1.5.0
+  - apiVersion: v2
+    appVersion: 0.14.0
     created: "2025-08-29T16:39:45.711396494Z"
     description: Marge-bot is a merge-bot for GitLab
     digest: 1ab0f2d92895949cfa866e90e9d1a49d0f1733496c69b94c42a1e3f04a407546
@@ -22438,4 +22458,4 @@ entries:
     urls:
     - https://github.com/wiremind/wiremind-helm-charts/releases/download/wiremind-kubies-0.7.0/wiremind-kubies-0.7.0.tgz
     version: 0.7.0
-generated: "2026-12-01T13:11:53.33617698Z"
+generated: "2026-12-16T14:40:33.494499903Z"
