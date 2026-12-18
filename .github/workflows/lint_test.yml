@@ -57,6 +57,17 @@ jobs:
       - name: Set up test
         uses: './.github/actions/setup-test'
 
+      - name: Check the chart version is not released
+        env:
+          CHART_NAME: ${{ matrix.chart }}
+        run: |
+          name=$(yq -r '.name' "$CHART_NAME/Chart.yaml")
+          version=$(yq -r '.version' "$CHART_NAME/Chart.yaml")
+          if git rev-parse -q --verify "refs/tags/$name-$version" >/dev/null; then
+            echo "::error file=$CHART_NAME/Chart.yaml::$name $version is already released, bump the chart version"
+            exit 1
+          fi
+
       - name: Run chart-testing (lint)
         env:
           CHART_NAME: ${{ matrix.chart }}
