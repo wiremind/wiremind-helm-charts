@@ -8,7 +8,7 @@ sources:
   - https://github.com/prymitive/karma
 version: 2.14.0
 kubeVersion: ">= 1.19-0"
-appVersion: "v0.131"
+appVersion: v0.131  # renovate: datasource=docker depName=ghcr.io/prymitive/karma versioning=docker
 maintainers:
   - name: Wiremind
     url: https://github.com/wiremind/wiremind-helm-charts
