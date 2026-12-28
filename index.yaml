@@ -4158,6 +4158,26 @@ entries:
   - annotations:
       category: DeveloperTools
     apiVersion: v2
+    appVersion: v1.31.0
+    created: "2026-12-28T11:19:01.977836164Z"
+    description: Manage cloudnative-pg CRDs
+    digest: 01c4475d8a37633f97e62d4a2ef308278ceedf1f2a3c90cf7bae9d92ba725121
+    keywords:
+    - cloudnative-pg
+    - crds
+    maintainers:
+    - name: Wiremind
+      url: https://github.com/wiremind/wiremind-helm-charts
+    name: cloudnative-pg-crds
+    sources:
+    - https://github.com/wiremind/wiremind-helm-charts/tree/main/charts/cloudnative-pg-crds
+    - https://github.com/cloudnative-pg/charts/
+    urls:
+    - https://github.com/wiremind/wiremind-helm-charts/releases/download/cloudnative-pg-crds-1.31.0/cloudnative-pg-crds-1.31.0.tgz
+    version: 1.31.0
+  - annotations:
+      category: DeveloperTools
+    apiVersion: v2
     appVersion: v1.30.1
     created: "2026-09-23T16:08:20.803391502Z"
     description: Manage cloudnative-pg CRDs
@@ -22458,4 +22478,4 @@ entries:
     urls:
     - https://github.com/wiremind/wiremind-helm-charts/releases/download/wiremind-kubies-0.7.0/wiremind-kubies-0.7.0.tgz
     version: 0.7.0
-generated: "2026-12-16T14:40:33.494499903Z"
+generated: "2026-12-28T11:19:01.978308609Z"
